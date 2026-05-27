@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pymysql-dist"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unofficial helper utilities for PyMySQL-based applications."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,4 +44,11 @@ Issues = "https://github.com/Leevandr/pymysql-dist/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-pymysql_dist = ["py.typed", "resources/**/*.sql", "resources/**/*.md"]
+pymysql_dist = [
+    "py.typed",
+    "resources/**/*.sql",
+    "resources/**/*.md",
+    "examples/**/*",
+    "examples/**/.gitignore",
+    "examples/**/.gitkeep",
+]
