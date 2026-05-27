@@ -1,4 +1,4 @@
-# Form implementation generated from reading ui file '.\ui\ItemDialog.ui'
+# Form implementation generated from reading ui file 'ui\ItemDialog.ui'
 #
 # Created by: PyQt6 UI code generator 6.11.0
 #
@@ -12,7 +12,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_ItemDialog(object):
     def setupUi(self, ItemDialog):
         ItemDialog.setObjectName("ItemDialog")
-        ItemDialog.resize(511, 520)
+        ItemDialog.resize(511, 560)
         self.horizontalLayout = QtWidgets.QHBoxLayout(ItemDialog)
         self.horizontalLayout.setObjectName("horizontalLayout")
         self.verticalLayout = QtWidgets.QVBoxLayout()
@@ -55,8 +55,9 @@ class Ui_ItemDialog(object):
         self.priceLabel = QtWidgets.QLabel(parent=ItemDialog)
         self.priceLabel.setObjectName("priceLabel")
         self.formLayout.setWidget(6, QtWidgets.QFormLayout.ItemRole.LabelRole, self.priceLabel)
-        self.priceSpinBox = QtWidgets.QSpinBox(parent=ItemDialog)
-        self.priceSpinBox.setMaximum(990000)
+        self.priceSpinBox = QtWidgets.QDoubleSpinBox(parent=ItemDialog)
+        self.priceSpinBox.setDecimals(2)
+        self.priceSpinBox.setMaximum(990000.0)
         self.priceSpinBox.setObjectName("priceSpinBox")
         self.formLayout.setWidget(6, QtWidgets.QFormLayout.ItemRole.FieldRole, self.priceSpinBox)
         self.unitLabel = QtWidgets.QLabel(parent=ItemDialog)
@@ -83,17 +84,16 @@ class Ui_ItemDialog(object):
         spacerItem = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
         self.formLayout.setItem(13, QtWidgets.QFormLayout.ItemRole.FieldRole, spacerItem)
         self.label = QtWidgets.QLabel(parent=ItemDialog)
-        self.label.setMinimumSize(QtCore.QSize(400, 150))
-        self.label.setMaximumSize(QtCore.QSize(150, 150))
+        self.label.setMinimumSize(QtCore.QSize(300, 200))
+        self.label.setMaximumSize(QtCore.QSize(300, 200))
         self.label.setObjectName("label")
         self.formLayout.setWidget(11, QtWidgets.QFormLayout.ItemRole.FieldRole, self.label)
         self.pushButton_save = QtWidgets.QPushButton(parent=ItemDialog)
         self.pushButton_save.setObjectName("pushButton_save")
         self.formLayout.setWidget(12, QtWidgets.QFormLayout.ItemRole.FieldRole, self.pushButton_save)
-        self.spinBox = QtWidgets.QSpinBox(parent=ItemDialog)
-        self.spinBox.setMaximum(9900000)
-        self.spinBox.setObjectName("spinBox")
-        self.formLayout.setWidget(0, QtWidgets.QFormLayout.ItemRole.FieldRole, self.spinBox)
+        self.articleLineEdit = QtWidgets.QLineEdit(parent=ItemDialog)
+        self.articleLineEdit.setObjectName("articleLineEdit")
+        self.formLayout.setWidget(0, QtWidgets.QFormLayout.ItemRole.FieldRole, self.articleLineEdit)
         self.spinBox_quantity = QtWidgets.QSpinBox(parent=ItemDialog)
         self.spinBox_quantity.setMaximum(99000)
         self.spinBox_quantity.setObjectName("spinBox_quantity")
@@ -106,28 +106,18 @@ class Ui_ItemDialog(object):
 
     def retranslateUi(self, ItemDialog):
         _translate = QtCore.QCoreApplication.translate
-        ItemDialog.setWindowTitle(_translate("ItemDialog", "Dialog"))
-        self.articleLabel.setText(_translate("ItemDialog", "article"))
-        self.titleLabel.setText(_translate("ItemDialog", "title"))
-        self.categoryLabel.setText(_translate("ItemDialog", "category"))
-        self.descriptionLabel.setText(_translate("ItemDialog", "description"))
-        self.manufactureLabel.setText(_translate("ItemDialog", "manufacture"))
-        self.suppilerLabel.setText(_translate("ItemDialog", "suppiler"))
-        self.priceLabel.setText(_translate("ItemDialog", "price"))
-        self.unitLabel.setText(_translate("ItemDialog", "unit"))
-        self.quantityLabel.setText(_translate("ItemDialog", "quantity"))
-        self.discountLabel.setText(_translate("ItemDialog", "discount"))
-        self.imageLabel.setText(_translate("ItemDialog", "image"))
+        ItemDialog.setWindowTitle(_translate("ItemDialog", "Товар"))
+        self.articleLabel.setText(_translate("ItemDialog", "Артикул"))
+        self.titleLabel.setText(_translate("ItemDialog", "Название"))
+        self.categoryLabel.setText(_translate("ItemDialog", "Категория"))
+        self.descriptionLabel.setText(_translate("ItemDialog", "Описание"))
+        self.manufactureLabel.setText(_translate("ItemDialog", "Производитель"))
+        self.suppilerLabel.setText(_translate("ItemDialog", "Поставщик"))
+        self.priceLabel.setText(_translate("ItemDialog", "Цена"))
+        self.unitLabel.setText(_translate("ItemDialog", "Единица"))
+        self.quantityLabel.setText(_translate("ItemDialog", "Количество"))
+        self.discountLabel.setText(_translate("ItemDialog", "Скидка"))
+        self.imageLabel.setText(_translate("ItemDialog", "Изображение"))
         self.pushButton_image.setText(_translate("ItemDialog", "Выбрать изображение"))
-        self.label.setText(_translate("ItemDialog", "Пожалуйста выберите изображение"))
+        self.label.setText(_translate("ItemDialog", "Изображение не выбрано"))
         self.pushButton_save.setText(_translate("ItemDialog", "Сохранить"))
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    ItemDialog = QtWidgets.QDialog()
-    ui = Ui_ItemDialog()
-    ui.setupUi(ItemDialog)
-    ItemDialog.show()
-    sys.exit(app.exec())

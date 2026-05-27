@@ -28,7 +28,6 @@ class MainWindow(QWidget):
         super().__init__()
         self.ui = Ui_MainWidget()
         self.ui.setupUi(self)
-        self.setWindowTitle("Магазин обуви")
 
         self.user = user
         self.selected_widget = None
@@ -59,7 +58,6 @@ class MainWindow(QWidget):
         icon_path = IMAGES_DIR / "app_icon.png"
 
         self.setWindowIcon(QIcon(str(icon_path)))
-        self.ui.label_logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         pixmap = QPixmap(str(logo_path))
         if not pixmap.isNull():
@@ -145,14 +143,34 @@ class MainWindow(QWidget):
         for order in orders:
             self.ui.verticalLayout_orders.addWidget(ItemOrderWidget(order))
 
+    def hide_action_buttons(self):
+        buttons = [
+            self.ui.pushButton_add_product,
+            self.ui.pushButton_edit_product,
+            self.ui.pushButton_delete_product,
+            self.ui.pushButton_add_order,
+            self.ui.pushButton_edit_order,
+            self.ui.pushButton_delete_order,
+        ]
+        for button in buttons:
+            button.hide()
+
+    def hide_orders_access(self):
+        self.ui.tabWidget.setTabVisible(1, False)
+        self.ui.lineEdit_search.hide()
+        self.ui.comboBox_quantity.hide()
+        self.ui.comboBox_suppilers.hide()
+
     def add_order(self):
         if OrderDialog(user=self.user).exec() == QDialog.DialogCode.Accepted:
             self.add_widgets_orders()
+            self.add_widgets_items()
 
     def edit_order(self):
         if self.selected_widget and isinstance(self.selected_widget, ItemOrderWidget):
             if OrderDialog(self.selected_widget.item, self.user).exec() == QDialog.DialogCode.Accepted:
                 self.add_widgets_orders()
+                self.add_widgets_items()
         else:
             QMessageBox.warning(self, "Ошибка", "Выберите заказ")
 
@@ -165,48 +183,27 @@ class MainWindow(QWidget):
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
             )
             if result == QMessageBox.StandardButton.Yes:
-                dao.delete_order(self.selected_widget.item["id"])
+                deleted = dao.delete_order(self.selected_widget.item["id"])
+                if not deleted:
+                    QMessageBox.warning(self, "Ошибка", "Заказ не удалён")
                 self.add_widgets_orders()
+                self.add_widgets_items()
         else:
             QMessageBox.warning(self, "Ошибка", "Выберите заказ")
 
     def access_setting(self):
-        if self.user:
-            role_id = self.user["role_id"]
+        if not self.user:
+            self.hide_action_buttons()
+            self.hide_orders_access()
+            return
 
-            if role_id in (2, 3):
-                self.ui.pushButton_add_product.setVisible(False)
-                self.ui.pushButton_edit_product.setVisible(False)
-                self.ui.pushButton_delete_product.setVisible(False)
-                self.ui.pushButton_add_order.setVisible(False)
-                self.ui.pushButton_edit_order.setVisible(False)
-                self.ui.pushButton_delete_order.setVisible(False)
-                self.ui.tabWidget.setTabVisible(1, False)
-                self.ui.lineEdit_search.setVisible(False)
-                self.ui.comboBox_quantity.setVisible(False)
-                self.ui.comboBox_suppilers.setVisible(False)
+        role_id = self.user["role_id"]
 
-            if role_id == 4:
-                self.ui.pushButton_add_product.setVisible(False)
-                self.ui.pushButton_edit_product.setVisible(False)
-                self.ui.pushButton_delete_product.setVisible(False)
-                self.ui.pushButton_add_order.setVisible(False)
-                self.ui.pushButton_edit_order.setVisible(False)
-                self.ui.pushButton_delete_order.setVisible(False)
-
-        else:
-            self.ui.pushButton_add_product.setVisible(False)
-            self.ui.pushButton_edit_product.setVisible(False)
-            self.ui.pushButton_delete_product.setVisible(False)
-            self.ui.pushButton_add_order.setVisible(False)
-            self.ui.pushButton_edit_order.setVisible(False)
-            self.ui.pushButton_delete_order.setVisible(False)
-
-            self.ui.tabWidget.setTabVisible(1, False)
-
-            self.ui.lineEdit_search.setVisible(False)
-            self.ui.comboBox_quantity.setVisible(False)
-            self.ui.comboBox_suppilers.setVisible(False)
+        if role_id in (2, 3):
+            self.hide_action_buttons()
+            self.hide_orders_access()
+        elif role_id == 4:
+            self.hide_action_buttons()
 
     def fill_fio(self):
         if self.user:

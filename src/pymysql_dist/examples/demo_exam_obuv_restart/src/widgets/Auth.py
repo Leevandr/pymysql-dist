@@ -16,7 +16,6 @@ class Auth(QWidget):
         super().__init__()
         self.ui = Ui_Auth()
         self.ui.setupUi(self)
-        self.setWindowTitle("Вход")
         self.setWindowIcon(QIcon(str(IMAGES_DIR / "app_icon.png")))
 
         self.main_window = None
@@ -33,10 +32,10 @@ class Auth(QWidget):
         login = self.ui.lineEdit_login.text()
         password = self.ui.lineEdit_password.text()
         if not login or not password:
-            QMessageBox.warning(self,"Проверьте логин или пароль", "Введите логин и пароль")
+            QMessageBox.warning(self, "Проверьте логин или пароль", "Введите логин и пароль")
             return
 
-        user = dao.login(login,password)
+        user = dao.login(login, password)
 
         if user:
             self.main_window = MainWindow(user)
