@@ -17,4 +17,4 @@ __all__ = [
     "rows_to_dicts",
 ]
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
